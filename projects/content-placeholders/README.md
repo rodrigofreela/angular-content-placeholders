@@ -1,8 +1,6 @@
 # ⚡ Angular Content Placeholders
 
 ![npm](https://img.shields.io/npm/v/angular-content-placeholders?style=for-the-badge)
-![downloads](https://img.shields.io/npm/dm/angular-content-placeholders?style=for-the-badge)
-![license](https://img.shields.io/npm/l/angular-content-placeholders?style=for-the-badge)
 ![Angular](https://img.shields.io/badge/Angular-20-red?style=for-the-badge)
 
 Biblioteca Angular para renderizar conteúdo **placeholder** enquanto os dados são carregados
@@ -10,9 +8,7 @@ melhorando a **UX** e reduzindo a **taxa de rejeição**.
 
 > 💡 Ideal para skeleton screens, cards de carregamento e placeholders em componentes dinâmicos.
 
----
-
-## 📦 Instalação
+##### 📦 Instalação
 
 ```bash
 # via npm
@@ -22,7 +18,7 @@ npm install angular-content-placeholders --save
 yarn add angular-content-placeholders
 ```
 
-## 🚀 Uso
+##### 🚀 Uso
 
 Importe os componentes standalone diretamente no seu módulo ou componente Angular.
 Não é necessário configurar um módulo global — o Angular 20 já é plug-and-play.
@@ -56,7 +52,7 @@ export class ExampleComponent {
 }
 ```
 
-## ⚠️ Importante:
+##### ⚠️ Importante:
 
 A biblioteca inclui CSS para animações.
 Certifique-se de que o bundler (ex.: Angular CLI) incorpore o estilo:
@@ -65,7 +61,7 @@ Certifique-se de que o bundler (ex.: Angular CLI) incorpore o estilo:
 "styles": ["node_modules/angular-content-placeholders/styles.css"]
 ```
 
-## 🧱 Exemplos
+##### 🧱 Exemplos
 
 Placeholder com animação shimmer
 
@@ -95,7 +91,7 @@ Placeholder arredondado e centralizado
 </lib-content-placeholders>
 ```
 
-## ⏳ Exemplo de alternância de carregamento
+##### ⏳ Exemplo de alternância de carregamento
 
 Componente TypeScript
 
@@ -119,7 +115,7 @@ export class DynamicComponent {
 </ng-container>
 ```
 
-## 🎨 Customização de CSS
+##### 🎨 Customização de CSS
 
 ```css
 .placeholder {
@@ -149,9 +145,11 @@ export class DynamicComponent {
 }
 ```
 
-## 🧩 Componentes e Propriedades
+##### 🧩 Componentes e Propriedades
 
-🔹 <lib-content-placeholders>
+```html
+<lib-content-placeholders></lib-content-placeholders>
+```
 
 | Propriedade | Tipo    | Padrão | Descrição                    |
 | ----------- | ------- | ------ | ---------------------------- |
@@ -161,19 +159,25 @@ export class DynamicComponent {
 
 Essas entradas são propagadas para todos os componentes filhos.
 
-🔹 <lib-content-placeholders-heading>
+```html
+<lib-content-placeholders-heading></lib-content-placeholders-heading>
+```
 
 | Propriedade | Tipo    | Padrão | Descrição                     |
 | ----------- | ------- | ------ | ----------------------------- |
 | `img`       | boolean | false  | Inclui uma imagem placeholder |
 
-🔹 <lib-content-placeholders-text>
+```html
+<lib-content-placeholders-text></lib-content-placeholders-text>
+```
 
 | Propriedade | Tipo   | Padrão | Descrição                              |
 | ----------- | ------ | ------ | -------------------------------------- |
 | `lines`     | number | 4      | Número de linhas de texto renderizadas |
 
-🔹 <lib-content-placeholders-img>
+```html
+<lib-content-placeholders-img></lib-content-placeholders-img>
+```
 
 Sem entradas específicas — herda estilos do pai.
 Personalize o tamanho via CSS.

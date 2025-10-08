@@ -1,6 +1,6 @@
 {
-  "name": "@rodrigofreela/content-placeholders-workspace",
-  "version": "1.0.0",
+  "name": "content-placeholders-workspace",
+  "version": "2.0.0",
   "peerDependencies": {
     "@angular/core": "^20.0.0",
     "@angular/common": "^20.0.0"
