@@ -35,6 +35,8 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/angular-content-placeholders/",
+              "deployUrl": "/angular-content-placeholders/",
               "budgets": [
                 {
                   "type": "initial",

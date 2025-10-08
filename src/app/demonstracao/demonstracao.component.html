@@ -1,0 +1,49 @@
+<h2>Lista de Cards com Placeholder</h2>
+
+<div class="card-list">
+  <ng-container *ngIf="carregando; else conteudoReal">
+    <!-- Card 1 Placeholder -->
+    <lib-content-placeholders [animated]="true" class="card">
+      <lib-content-placeholders-img></lib-content-placeholders-img>
+      <lib-content-placeholders-text [lines]="3"></lib-content-placeholders-text>
+    </lib-content-placeholders>
+
+    <!-- Card 2 Placeholder -->
+    <lib-content-placeholders [animated]="true" class="card">
+      <lib-content-placeholders-img></lib-content-placeholders-img>
+      <lib-content-placeholders-text [lines]="2"></lib-content-placeholders-text>
+    </lib-content-placeholders>
+
+    <!-- Card 3 Placeholder -->
+    <lib-content-placeholders [animated]="true" class="card">
+      <lib-content-placeholders-img></lib-content-placeholders-img>
+      <lib-content-placeholders-text [lines]="4"></lib-content-placeholders-text>
+    </lib-content-placeholders>
+  </ng-container>
+
+  <ng-template #conteudoReal>
+    <div class="card real-content">
+      <img src="https://via.placeholder.com/80" alt="Card 1" />
+      <div class="text-content">
+        <h4>Card Real 1</h4>
+        <p>Descrição detalhada do card 1.</p>
+      </div>
+    </div>
+
+    <div class="card real-content">
+      <img src="https://via.placeholder.com/80" alt="Card 2" />
+      <div class="text-content">
+        <h4>Card Real 2</h4>
+        <p>Descrição detalhada do card 2, com menos linhas de texto.</p>
+      </div>
+    </div>
+
+    <div class="card real-content">
+      <img src="https://via.placeholder.com/80" alt="Card 3" />
+      <div class="text-content">
+        <h4>Card Real 3</h4>
+        <p>Descrição detalhada do card 3, simulando mais texto que os outros.</p>
+      </div>
+    </div>
+  </ng-template>
+</div>

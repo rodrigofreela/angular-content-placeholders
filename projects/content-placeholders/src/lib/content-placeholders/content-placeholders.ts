@@ -12,6 +12,7 @@ import { PlaceholderService } from '../placeholder.service';
   selector: 'lib-content-placeholders',
   standalone: true,
   imports: [CommonModule],
+  styleUrls: ['./content-placeholders.scss'],
   template: `<ng-content></ng-content>`,
 })
 export class ContentPlaceholders implements OnInit, OnChanges {

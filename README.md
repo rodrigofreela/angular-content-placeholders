@@ -18,6 +18,16 @@ npm install angular-content-placeholders --save
 yarn add angular-content-placeholders
 ```
 
+##### 📦 Run & Build
+
+```bash
+# via npm
+npm run build-gh-deploy
+
+# via yarn
+yarn run build-gh-deploy
+```
+
 ##### 🚀 Uso
 
 Importe os componentes standalone diretamente no seu módulo ou componente Angular.

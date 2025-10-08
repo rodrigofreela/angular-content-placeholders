@@ -2,15 +2,18 @@
   "name": "content-placeholders-workspace",
   "version": "1.0.0",
   "peerDependencies": {
-    "@angular/core": "^20.0.0",
-    "@angular/common": "^20.0.0"
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0"
   },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "build-gh": "ng build content-placeholders && ng build --configuration production --base-href '/angular-content-placeholders/'",
+    "deploy": "npx angular-cli-ghpages --dir=dist/angular-placeholders-workspace/browser",
+    "build-gh-deploy": "npm run build-gh && npm run deploy"
   },
   "prettier": {
     "overrides": [
@@ -22,11 +25,10 @@
       }
     ]
   },
-  // "private": false,
   "dependencies": {
-    "@angular/common": "^20.1.0",
+    "@angular/common": "^20.0.0",
     "@angular/compiler": "^20.1.0",
-    "@angular/core": "^20.1.0",
+    "@angular/core": "^20.0.0",
     "@angular/forms": "^20.1.0",
     "@angular/platform-browser": "^20.1.0",
     "@angular/router": "^20.1.0",
@@ -39,6 +41,7 @@
     "@angular/cli": "^20.1.5",
     "@angular/compiler-cli": "^20.1.0",
     "@types/jasmine": "~5.1.0",
+    "angular-cli-ghpages": "^2.0.3",
     "jasmine-core": "~5.8.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",

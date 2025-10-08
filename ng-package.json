@@ -2,6 +2,13 @@
   "$schema": "./node_modules/ng-packagr/ng-package.schema.json",
   "dest": "dist/content-placeholders",
   "lib": {
-    "entryFile": "projects/content-placeholders/src/public-api.ts"
-  }
+    "entryFile": "src/public-api.ts",
+    "cssUrl": "inline" // Embebe CSS no JS bundle (melhor para libs)
+  },
+  "assets": [
+    "./src/lib/content-placeholders.scss" // Seu arquivo SCSS principal da lib
+  ],
+  "allowedNonPeerDependencies": [
+    "."
+  ]
 }
