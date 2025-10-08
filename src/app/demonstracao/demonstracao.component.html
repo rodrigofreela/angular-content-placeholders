@@ -1,49 +1,124 @@
-<h2>Lista de Cards com Placeholder</h2>
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
+  <!-- Header -->
+  <div class="max-w-6xl mx-auto text-center mb-12">
+    <h1 class="text-4xl font-bold text-gray-800 mb-4">Demo Angular Content Placeholders</h1>
+    <p class="text-lg text-gray-600">Melhore a UX com skeletons animados durante o loading. Exemplos reais abaixo!</p>
+  </div>
 
-<div class="card-list">
-  <ng-container *ngIf="carregando; else conteudoReal">
-    <!-- Card 1 Placeholder -->
-    <lib-content-placeholders [animated]="true" class="card">
-      <lib-content-placeholders-img></lib-content-placeholders-img>
-      <lib-content-placeholders-text [lines]="3"></lib-content-placeholders-text>
-    </lib-content-placeholders>
-
-    <!-- Card 2 Placeholder -->
-    <lib-content-placeholders [animated]="true" class="card">
-      <lib-content-placeholders-img></lib-content-placeholders-img>
-      <lib-content-placeholders-text [lines]="2"></lib-content-placeholders-text>
-    </lib-content-placeholders>
-
-    <!-- Card 3 Placeholder -->
-    <lib-content-placeholders [animated]="true" class="card">
-      <lib-content-placeholders-img></lib-content-placeholders-img>
-      <lib-content-placeholders-text [lines]="4"></lib-content-placeholders-text>
-    </lib-content-placeholders>
-  </ng-container>
-
-  <ng-template #conteudoReal>
-    <div class="card real-content">
-      <img src="https://via.placeholder.com/80" alt="Card 1" />
-      <div class="text-content">
-        <h4>Card Real 1</h4>
-        <p>Descrição detalhada do card 1.</p>
-      </div>
+  <!-- Exemplo 1: Lista de Cards -->
+  <section class="max-w-6xl mx-auto mb-16">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">1. Lista de Cards <small>Loading para Produtos</small></h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 justify-center">
+      <ng-container *ngIf="carregandoCards; else cardsReais">
+        <lib-content-placeholders [animated]="true" class="bg-white p-6 rounded-lg shadow-md">
+          <lib-content-placeholders-img class="mb-4"></lib-content-placeholders-img>
+          <lib-content-placeholders-text [lines]="3"></lib-content-placeholders-text>
+        </lib-content-placeholders>
+        <!-- Repetir para 3 cards -->
+        <lib-content-placeholders [animated]="true" class="bg-white p-6 rounded-lg shadow-md">
+          <lib-content-placeholders-img class="mb-4"></lib-content-placeholders-img>
+          <lib-content-placeholders-text [lines]="2"></lib-content-placeholders-text>
+        </lib-content-placeholders>
+        <lib-content-placeholders [animated]="true" class="bg-white p-6 rounded-lg shadow-md">
+          <lib-content-placeholders-img class="mb-4"></lib-content-placeholders-img>
+          <lib-content-placeholders-text [lines]="4"></lib-content-placeholders-text>
+        </lib-content-placeholders>
+      </ng-container>
+      <ng-template #cardsReais>
+        <div class="bg-white p-6 rounded-lg shadow-md transition-opacity duration-500 opacity-100 animate-fadeIn">
+          <img src="https://via.placeholder.com/80?text=Prod1" alt="Produto 1" class="w-20 h-20 rounded-lg mb-4 object-cover" />
+          <div class="space-y-2">
+            <h4 class="font-semibold text-gray-800">Produto 1</h4>
+            <p class="text-gray-600">Descrição detalhada do produto 1 com preço e detalhes.</p>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md transition-opacity duration-500 opacity-100 animate-fadeIn">
+          <img src="https://via.placeholder.com/80?text=Prod2" alt="Produto 2" class="w-20 h-20 rounded-lg mb-4 object-cover" />
+          <div class="space-y-2">
+            <h4 class="font-semibold text-gray-800">Produto 2</h4>
+            <p class="text-gray-600">Descrição curta do produto 2.</p>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md transition-opacity duration-500 opacity-100 animate-fadeIn">
+          <img src="https://via.placeholder.com/80?text=Prod3" alt="Produto 3" class="w-20 h-20 rounded-lg mb-4 object-cover" />
+          <div class="space-y-2">
+            <h4 class="font-semibold text-gray-800">Produto 3</h4>
+            <p class="text-gray-600">Descrição detalhada do produto 3, com mais linhas para simular conteúdo longo.</p>
+          </div>
+        </div>
+      </ng-template>
     </div>
+    <!-- Code Fonte -->
+    <details class="mt-8 bg-gray-50 p-4 rounded-lg">
+      <summary class="cursor-pointer font-medium text-blue-600">Ver Código Fonte <small>HTML</small></summary>
+      <pre class="mt-4 p-4 bg-white rounded overflow-auto text-sm"><code class="language-html">&lt;lib-content-placeholders [animated]="true" class="bg-white p-6 rounded-lg shadow-md"&gt;
+  &lt;lib-content-placeholders-img class="mb-4"&gt;&lt;/lib-content-placeholders-img&gt;
+  &lt;lib-content-placeholders-text [lines]="3"&gt;&lt;/lib-content-placeholders-text&gt;
+&lt;/lib-content-placeholders&gt;</code></pre>
+    </details>
+  </section>
 
-    <div class="card real-content">
-      <img src="https://via.placeholder.com/80" alt="Card 2" />
-      <div class="text-content">
-        <h4>Card Real 2</h4>
-        <p>Descrição detalhada do card 2, com menos linhas de texto.</p>
-      </div>
+  <!-- Exemplo 2: Card de Perfil -->
+  <section class="max-w-6xl mx-auto mb-16">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">2. Card de Perfil de Usuário</h2>
+    <div class="flex justify-center">
+      <ng-container *ngIf="carregandoPerfil; else perfilReal">
+        <lib-content-placeholders [animated]="true" [rounded]="true" class="w-full max-w-sm bg-white p-6 rounded-xl shadow-lg">
+          <lib-content-placeholders-heading [img]="true"></lib-content-placeholders-heading>
+          <lib-content-placeholders-text [lines]="2"></lib-content-placeholders-text>
+        </lib-content-placeholders>
+      </ng-container>
+      <ng-template #perfilReal>
+        <div class="w-full max-w-sm bg-white p-6 rounded-xl shadow-lg transition-opacity duration-500 opacity-100 animate-fadeIn">
+          <div class="flex items-center space-x-4">
+            <img src="https://via.placeholder.com/80?text=User" alt="Usuário" class="w-20 h-20 rounded-full object-cover" />
+            <div>
+              <h4 class="font-bold text-gray-800">João Silva</h4>
+              <p class="text-gray-600">Desenvolvedor Fullstack</p>
+            </div>
+          </div>
+        </div>
+      </ng-template>
     </div>
+    <!-- Code Fonte -->
+    <details class="mt-8 bg-gray-50 p-4 rounded-lg">
+      <summary class="cursor-pointer font-medium text-blue-600">Ver Código Fonte <small>HTML</small></summary>
+      <pre class="mt-4 p-4 bg-white rounded overflow-auto text-sm"><code class="language-html">&lt;lib-content-placeholders [animated]="true" [rounded]="true" class="w-full max-w-sm bg-white p-6 rounded-xl shadow-lg"&gt;
+  &lt;lib-content-placeholders-heading [img]="true"&gt;&lt;/lib-content-placeholders-heading&gt;
+  &lt;lib-content-placeholders-text [lines]="2"&gt;&lt;/lib-content-placeholders-text&gt;
+&lt;/lib-content-placeholders&gt;</code></pre>
+    </details>
+  </section>
 
-    <div class="card real-content">
-      <img src="https://via.placeholder.com/80" alt="Card 3" />
-      <div class="text-content">
-        <h4>Card Real 3</h4>
-        <p>Descrição detalhada do card 3, simulando mais texto que os outros.</p>
-      </div>
+  <!-- Exemplo 3: Lista de Posts -->
+  <section class="max-w-6xl mx-auto">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">3. Lista de Posts (Blog)</h2>
+    <div class="space-y-6">
+      <ng-container *ngIf="carregandoPosts; else postsReais">
+        <lib-content-placeholders [animated]="true" class="bg-white p-6 rounded-lg shadow-md">
+          <lib-content-placeholders-text [lines]="5"></lib-content-placeholders-text>
+        </lib-content-placeholders>
+        <lib-content-placeholders [animated]="true" class="bg-white p-6 rounded-lg shadow-md">
+          <lib-content-placeholders-text [lines]="6"></lib-content-placeholders-text>
+        </lib-content-placeholders>
+      </ng-container>
+      <ng-template #postsReais>
+        <div class="bg-white p-6 rounded-lg shadow-md transition-opacity duration-500 opacity-100 animate-fadeIn">
+          <h4 class="font-semibold text-gray-800 mb-2">Post 1: Dicas de UX</h4>
+          <p class="text-gray-600">Conteúdo longo do post 1, com parágrafos detalhados sobre design e loading states para melhor engajamento...</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md transition-opacity duration-500 opacity-100 animate-fadeIn">
+          <h4 class="font-semibold text-gray-800 mb-2">Post 2: Angular 20</h4>
+          <p class="text-gray-600">Conteúdo do post 2, explorando standalone components e novas features para apps modernos...</p>
+        </div>
+      </ng-template>
     </div>
-  </ng-template>
+    <!-- Code Fonte -->
+    <details class="mt-8 bg-gray-50 p-4 rounded-lg">
+      <summary class="cursor-pointer font-medium text-blue-600">Ver Código Fonte (HTML)</summary>
+      <pre class="mt-4 p-4 bg-white rounded overflow-auto text-sm"><code class="language-html">&lt;lib-content-placeholders [animated]="true" class="bg-white p-6 rounded-lg shadow-md"&gt;
+  &lt;lib-content-placeholders-text [lines]="5"&gt;&lt;/lib-content-placeholders-text&gt;
+&lt;/lib-content-placeholders&gt;</code></pre>
+    </details>
+  </section>
 </div>

@@ -1,49 +1,39 @@
-body {
-  background: #f5f5f5;
+/* Fallback para animações da lib (shimmer) */
+.placeholder {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
 }
-
-h2 {
-  color: #333;
-  margin-bottom: 1rem;
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
-
-.card-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+.animated {
+  @extend .placeholder;
 }
-
-.card {
-  background: #fff;
-  padding: 1rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  display: flex;
-  align-items: center;
-  width: 300px;
-  min-height: 120px;
-  transition: opacity 0.5s ease-in-out;
+.line {
+  height: 1rem;
+  margin-bottom: 0.5rem;
+  @extend .placeholder;
 }
-
-.card img {
+.img {
   width: 80px;
   height: 80px;
+  @extend .placeholder;
   border-radius: 8px;
-  margin-right: 1rem;
-  object-fit: cover;
 }
 
-.text-content {
-  flex: 1;
-}
-
-.real-content {
-  animation: fadeIn 0.6s ease forwards;
-  opacity: 0;
-}
-
+/* Animação custom para fade-in */
 @keyframes fadeIn {
   to {
     opacity: 1;
   }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease forwards;
+  opacity: 0;
 }
