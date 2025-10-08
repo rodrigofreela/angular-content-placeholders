@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "content-placeholders-workspace": {
+    "angular-placeholders-workspace": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "content-placeholders-workspace:build:production"
+              "buildTarget": "angular-placeholders-workspace:build:production"
             },
             "development": {
-              "buildTarget": "content-placeholders-workspace:build:development"
+              "buildTarget": "angular-placeholders-workspace:build:development"
             }
           },
           "defaultConfiguration": "development"
