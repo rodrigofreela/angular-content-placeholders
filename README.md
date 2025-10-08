@@ -1,59 +1,92 @@
-# ContentPlaceholdersWorkspace
+angular-content-placeholders
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.5.
+Biblioteca Angular para renderizar conteúdo falso enquanto os dados são buscados, proporcionando uma melhor UX e menor taxa de rejeição.
+Falha ao carregar a imagemVer link
 
-## Development server
+:cd: Instalação
 
-To start a local development server, run:
+via npm: npm install angular-content-placeholders --save
+via yarn: yarn add angular-content-placeholders
 
-```bash
-ng serve
-```
+:rocket: Uso
+Importe os componentes standalone diretamente no seu módulo ou componente Angular. Não é necessário configurar um plugin global — a arquitetura standalone do Angular 20 torna isso plug-and-play.
+Configuração Rápida em um Componente Standalone
+typescriptimport { Component } from '@angular/core';
+import { ContentPlaceholdersComponent } from 'angular-content-placeholders';
+import { HeadingComponent } from 'angular-content-placeholders';
+import { TextComponent } from 'angular-content-placeholders';
+import { ImgComponent } from 'angular-content-placeholders';
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+@Component({
+selector: 'app-example',
+standalone: true,
+imports: [ContentPlaceholdersComponent, HeadingComponent, TextComponent, ImgComponent],
+template: `   <lib-content-placeholders *ngIf="isLoading" [animated]="true">
+      <lib-content-placeholders-heading [img]="true"></lib-content-placeholders-heading>
+      <lib-content-placeholders-text [lines]="3"></lib-content-placeholders-text>
+    </lib-content-placeholders>
+    <div *ngIf="!isLoading">
+      <!-- Conteúdo real aqui -->
+    </div>
+`
+})
+export class ExampleComponent {
+isLoading = true;
+}
 
-## Code scaffolding
+⚠️ A biblioteca inclui CSS para animações. Certifique-se de que o seu bundler (ex.: Angular CLI) incorpore os estilos — adicione "styles": ["node_modules/angular-content-placeholders/styles.css"] ao seu angular.json se necessário.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Exemplos:
+html<lib-content-placeholders [animated]="true">
+<lib-content-placeholders-heading [img]="true"></lib-content-placeholders-heading>
+<lib-content-placeholders-text [lines]="3"></lib-content-placeholders-text>
+</lib-content-placeholders>
+Falha ao carregar a imagemVer link
+html<lib-content-placeholders [rounded]="true" [centered]="true">
+<lib-content-placeholders-img></lib-content-placeholders-img>
+<lib-content-placeholders-heading></lib-content-placeholders-heading>
+</lib-content-placeholders>
+Falha ao carregar a imagemVer link
+Exemplo de Alternância de Carregamento
+Para carregamento dinâmico:
+typescriptexport class DynamicComponent {
+isLoading = true;
 
-```bash
-ng generate component component-name
-```
+ngOnInit() {
+setTimeout(() => this.isLoading = false, 2000); // Simula chamada de API
+}
+}
+html<lib-content-placeholders *ngIf="isLoading">
+<lib-content-placeholders-text [lines]="5"></lib-content-placeholders-text>
+</lib-content-placeholders>
+<ng-container *ngIf="!isLoading">
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+  <p>Dados reais carregados!</p>
+</ng-container>
+Componentes e Propriedades Disponíveis
 
-```bash
-ng generate --help
-```
+Raiz <lib-content-placeholders>
 
-## Building
+@Input() animated: boolean (padrão: true) - Ativa a animação shimmer
+@Input() rounded: boolean (padrão: false) - Adiciona raio de borda a todos os filhos
+@Input() centered: boolean (padrão: false) - Centraliza o conteúdo
 
-To build the project run:
+Essas entradas são propagadas para todos os componentes filhos para um estilo consistente.
 
-```bash
-ng build
-```
+<lib-content-placeholders-heading>
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+@Input() img: boolean (padrão: false) - Inclui uma imagem placeholder
 
-## Running unit tests
+<lib-content-placeholders-text>
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+@Input() lines: number (padrão: 4) - Número de linhas de texto a renderizar
 
-```bash
-ng test
-```
+<lib-content-placeholders-img>
 
-## Running end-to-end tests
+Sem entradas específicas — herda do pai (tamanho via customização CSS)
 
-For end-to-end (e2e) testing, run:
+Customização
+Substitua estilos sobrescrevendo classes como .placeholder, .animated ou .line no seu CSS global. Para modo escuro, adicione consultas de mídia ao SCSS da biblioteca.
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+🔓 Licença
+Consulte o arquivo LICENSE para direitos e limitações de licença (MIT).

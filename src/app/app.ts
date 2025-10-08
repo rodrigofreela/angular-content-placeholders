@@ -1,11 +1,25 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import {
+  ContentPlaceholders,
+  HeadingComponent,
+  TextComponent,
+  ImgComponent,
+} from 'content-placeholders';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [ContentPlaceholders, HeadingComponent, TextComponent, ImgComponent],
+  template: `
+    <lib-content-placeholders [animated]="true" [rounded]="true">
+      <lib-content-placeholders-heading
+        [img]="true"
+      ></lib-content-placeholders-heading>
+      <lib-content-placeholders-text
+        [lines]="3"
+      ></lib-content-placeholders-text>
+      <lib-content-placeholders-img></lib-content-placeholders-img>
+    </lib-content-placeholders>
+  `,
 })
-export class App {
-  protected readonly title = signal('content-placeholders-workspace');
-}
+export class AppComponent {}

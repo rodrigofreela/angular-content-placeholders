@@ -93,6 +93,39 @@
           }
         }
       }
+    },
+    "content-placeholders": {
+      "projectType": "library",
+      "root": "projects/content-placeholders",
+      "sourceRoot": "projects/content-placeholders/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/content-placeholders/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/content-placeholders/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/content-placeholders/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }
